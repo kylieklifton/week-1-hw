@@ -1,0 +1,38 @@
+dataset: average monthly rainfall, New York City (12 rows)
+columns: month (categorical), rainfall (quantitative, inches)
+
+canvas: 800 wide, 400 tall
+margin: 50px on all sides
+usable area: 700 wide, 300 tall
+
+mark: BAR
+
+channels:
+  x position → month (categorical, evenly spaced)
+  height     → rainfall (quantitative)
+  color      → steelblue (constant, not encoding data)
+
+scales:
+  x: 12 months across 700px
+     bar width: 40px, gap: 18px
+     formula: x = margin + i * (barWidth + gap)
+
+  y: rainfall ranges 0–5 inches (rounded up for headroom)
+     5 units maps to 300px
+     1 inch = 60px
+     bar height = rainfall * 60
+     bar y = 350 - (rainfall * 60)
+
+calculated positions:
+  Jan → x=50,  y=134, height=216
+  Feb → x=108, y=170, height=180
+  Mar → x=166, y=92,  height=258
+  Apr → x=224, y=110, height=240
+  May → x=282, y=80,  height=270
+  Jun → x=340, y=116, height=234
+  Jul → x=398, y=86,  height=264
+  Aug → x=456, y=104, height=246
+  Sep → x=514, y=110, height=240
+  Oct → x=572, y=116, height=234
+  Nov → x=630, y=122, height=228
+  Dec → x=688, y=134, height=216
